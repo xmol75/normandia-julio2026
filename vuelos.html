@@ -281,14 +281,6 @@
         </div>
       </div>
 
-      <!-- Nota ORY vs CDG -->
-      <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4 flex gap-3">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" class="flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-        <div>
-          <p class="text-amber-800 font-semibold text-sm">Nota: París Orly (ORY), no Charles de Gaulle</p>
-          <p class="text-amber-700 text-sm mt-0.5">Orly está al sur de París. Para ir a Normandía, tomad la <strong>A13 dirección Rouen</strong>. Tiempo estimado: 2h hasta Rouen, 2h30 hasta Honfleur. Alquiler de coches en el aeropuerto de Orly.</p>
-        </div>
-      </div>
     </section>
 
     <!-- SECCIÓN: VUELO DE VUELTA -->
@@ -298,14 +290,13 @@
         <div class="h-px bg-slate-200 flex-1"></div>
         <span class="status-pending text-xs font-semibold px-3 py-1 rounded-full">⏳ Por confirmar</span>
       </div>
-
-      <div class="boarding-pass opacity-60">
-        <div class="p-8 flex items-center justify-center gap-6 text-slate-400">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-          <div>
-            <p class="font-semibold text-slate-500 text-lg">Vuelo de regreso pendiente</p>
-            <p class="text-sm mt-1">El crucero fluvial finaliza en fecha por determinar.<br>Añadir vuelo de vuelta una vez confirmado el crucero.</p>
-          </div>
+      <div class="bg-white rounded-2xl shadow-md p-6 flex items-center gap-5">
+        <div class="bg-slate-100 rounded-2xl p-4 flex-shrink-0">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1.5-1.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        </div>
+        <div>
+          <p class="font-bold text-slate-700 text-lg">Regreso desde Nantes</p>
+          <p class="text-slate-500 text-sm mt-1">El crucero CroisiEurope desembarca el <strong>30 de julio a las 10:00h en Nantes</strong>. El vuelo de vuelta a Palma se añadirá aquí una vez reservado.</p>
         </div>
       </div>
     </section>
@@ -348,33 +339,33 @@
         </div>
 
         <!-- Info pills grid -->
-        <div class="px-8 pb-8 grid grid-cols-2 md:grid-cols-4 gap-3 relative z-10">
+        <div class="px-8 pb-6 grid grid-cols-2 md:grid-cols-4 gap-3 relative z-10">
           <div class="info-pill">
-            <p class="text-white/60 text-xs uppercase tracking-wider mb-1">Puerto salida</p>
-            <p class="text-white font-semibold">Nantes</p>
-            <p class="text-white/50 text-xs">25 julio 2026</p>
+            <p class="text-white/60 text-xs uppercase tracking-wider mb-1">Embarque</p>
+            <p class="text-white font-semibold">25 julio</p>
+            <p class="text-white/50 text-xs">18:00h · Nantes</p>
           </div>
           <div class="info-pill">
             <p class="text-white/60 text-xs uppercase tracking-wider mb-1">Duración</p>
-            <p class="text-white font-semibold">Por confirmar</p>
-            <p class="text-white/50 text-xs">Días a determinar</p>
+            <p class="text-white font-semibold">6 días / 5 noches</p>
+            <p class="text-white/50 text-xs">Desembarca 30 jul 10h</p>
           </div>
           <div class="info-pill">
             <p class="text-white/60 text-xs uppercase tracking-wider mb-1">Compañía</p>
-            <p class="text-white font-semibold">Por confirmar</p>
-            <p class="text-white/50 text-xs">Añadir operador</p>
+            <p class="text-white font-semibold">CroisiEurope</p>
+            <p class="text-white/50 text-xs">Ref. NSN_PP</p>
           </div>
           <div class="info-pill">
-            <p class="text-white/60 text-xs uppercase tracking-wider mb-1">Cabinas</p>
-            <p class="text-white font-semibold">Por confirmar</p>
-            <p class="text-white/50 text-xs">9 pasajeros</p>
+            <p class="text-white/60 text-xs uppercase tracking-wider mb-1">Ruta</p>
+            <p class="text-white font-semibold">Castillos del Loira</p>
+            <p class="text-white/50 text-xs">Barco de ruedas de palas</p>
           </div>
         </div>
-
-        <!-- Pending notice -->
-        <div class="mx-8 mb-8 bg-white/10 border border-white/20 rounded-xl p-4 flex items-center gap-3 relative z-10">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" class="flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-          <p class="text-white/80 text-sm">Pendiente de añadir detalles del crucero: compañía naviera, itinerario de escalas, número de cabina y documentación. <strong class="text-white">Envíame la información cuando la tengas.</strong></p>
+        <div class="px-8 pb-8 relative z-10">
+          <a href="crucero.html" class="inline-flex items-center gap-2 bg-white text-blue-800 font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-blue-50 transition-colors shadow-md">
+            Ver programa completo del crucero
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
     </section>
