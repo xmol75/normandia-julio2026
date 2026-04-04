@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería · Normandía 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #0f172a; color: white; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.5s ease-out forwards; }
+
+    /* Grid de fotos */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .photo-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #1e293b;
+      aspect-ratio: 4/3;
+    }
+    .photo-card.tall { aspect-ratio: 3/4; }
+    .photo-card.wide { grid-column: span 2; aspect-ratio: 16/7; }
+
+    .photo-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .photo-card:hover img { transform: scale(1.06); }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+    .photo-card:hover .photo-overlay { opacity: 1; }
+    .photo-caption-text {
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Section heading */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      margin-top: 40px;
+    }
+    .section-heading h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: white;
+    }
+    .section-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .lightbox-caption {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.7);
+      color: white;
+      font-size: 0.85rem;
+      padding: 8px 20px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    @media (max-width: 640px) {
+      .photo-card.wide { grid-column: span 1; aspect-ratio: 4/3; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="bg-gradient-to-b from-slate-900 to-slate-950 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 pt-8 pb-10">
+      <a href="index.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-6 text-sm font-medium">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver al inicio
+      </a>
+      <div class="flex items-center gap-4">
+        <div class="bg-rose-500 rounded-2xl p-3.5">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold">Galería</h1>
+          <p class="text-slate-400 text-sm mt-1">Todos los lugares del viaje · Haz clic para ampliar</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 pb-16 fade-up">
+
+    <!-- ROUEN & HONFLEUR -->
+    <div class="section-heading">
+      <span class="text-2xl">🏰</span>
+      <h2>Rouen & Honfleur</h2>
+      <span class="section-badge bg-indigo-900 text-indigo-300">Día 1</span>
+    </div>
+    <div class="photo-grid">
+      <div class="photo-card wide" onclick="openLightbox(this)">
+        <img src="https://live.staticflickr.com/5790/30865084996_923bf1529f_b.jpg" alt="Catedral Notre-Dame de Rouen" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Catedral Notre-Dame de Rouen — la que pintó Monet 30 veces</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Rouen_1.jpg" alt="Casas medievales de Rouen" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Casas de entramado medieval de Rouen</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://www.ot-honfleur.fr/app/uploads/iris-images/2716/honfleur-hd-loic-lagarde-20210911-7-1920x1080-f50_50.webp" alt="Puerto de Honfleur" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Vieux Bassin de Honfleur al atardecer</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://www.normandie-tourisme.fr/app/uploads/2020/04/honfleur-sabina-lorkin-anibas-photography.jpg" alt="Callejuelas de Honfleur" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Callejuelas del casco antiguo de Honfleur</p></div>
+      </div>
+    </div>
+
+    <!-- DEAUVILLE & ÉTRETAT -->
+    <div class="section-heading">
+      <span class="text-2xl">🌊</span>
+      <h2>Deauville / Trouville & Étretat</h2>
+      <span class="section-badge bg-teal-900 text-teal-300">Día 2</span>
+    </div>
+    <div class="photo-grid">
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://live.staticflickr.com/2621/3957670157_3e03c2ecef_b.jpg" alt="Playa de Trouville" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Playa de Trouville con sus casetas de colores</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://images.pexels.com/photos/27575903/pexels-photo-27575903/free-photo-of-a-row-of-houses-on-the-beach-with-a-blue-sky.jpeg" alt="Casetas de Deauville" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Las famosas casetas con nombres de estrellas de cine</p></div>
+      </div>
+      <div class="photo-card wide" onclick="openLightbox(this)">
+        <img src="https://es.normandie-tourisme.fr/wp-content/uploads/sites/7/2020/01/6973-Arche-et-Aiguille-de-la-falaise-dEtretat-%C2%A9-philippe-Devanne-Fotolia.com-%C2%A9-philippe-Devanne-Fotolia.com_.jpg" alt="Arco de Étretat" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">El arco natural y la aguja de Étretat</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://elgiroscopo.es/wp-content/uploads/2019/06/etretat_acantilados.jpg" alt="Acantilados de Étretat" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Vista aérea de los acantilados de Étretat</p></div>
+      </div>
+    </div>
+
+    <!-- BAYEUX & D-DAY -->
+    <div class="section-heading">
+      <span class="text-2xl">🎖️</span>
+      <h2>Bayeux & Playas del Desembarco</h2>
+      <span class="section-badge bg-red-900 text-red-300">Días 3 & 4</span>
+    </div>
+    <div class="photo-grid">
+      <div class="photo-card wide" onclick="openLightbox(this)">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Bayeux_Tapestry_replica_in_Reading_Museum.jpg" alt="Tapiz de Bayeux" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Tapiz de Bayeux — 70 metros de historia bordada del siglo XI</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Cimetiere_americain_Colleville-sur-Mer.jpg" alt="Cementerio americano Omaha" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Cementerio americano de Omaha Beach — 9.388 cruces</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://es.normandie-tourisme.fr/wp-content/uploads/sites/7/wpetourisme/Cimetiere-militaire-america.jpg" alt="Omaha Beach" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Omaha Beach — la playa más icónica del D-Day</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://i.redd.it/h7xsbdk8qttb1.jpg" alt="Cráteres de Pointe du Hoc" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Pointe du Hoc — cráteres de bombas aún visibles</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://en.normandie-tourisme.fr/app/uploads/2022/02/pointe-du-hoc-valentin-pacaut-the-explorers.jpg" alt="Pointe du Hoc acantilados" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Pointe du Hoc — acantilados que escalaron los Rangers</p></div>
+      </div>
+      <div class="photo-card wide" onclick="openLightbox(this)">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Arromanches%2C_Normandy_%2841123133770%29.jpg" alt="Arromanches" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Arromanches — restos del puerto artificial aliado</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Arromanches_Mulberry-Harbour_Spud-Pier-Pontoon449_1_90.jpg" alt="Pontones Arromanches" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Pontones Mulberry del puerto artificial de Arromanches</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://live.staticflickr.com/3869/14842710386_7bfff6e894_b.jpg" alt="Utah Beach" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Utah Beach — ayer y hoy</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://cdn2.picryl.com/photo/2015/05/01/m4-sherman-utah-beach-564d13-1024.jpg" alt="Tanque Sherman Utah Beach" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Tanque Sherman M4 en el museo de Utah Beach</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://www.junobeach.org/wp-content/uploads/2014/08/JBC-Aerial-2015.jpg" alt="Juno Beach Centre aéreo" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Juno Beach Centre — memorial canadiense (vista aérea)</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://normandielovers.fr/wp-content/uploads/2022/12/visit-center-Juno-beach-Museum-Canada-memorial-ww2.jpg" alt="Juno Beach museo" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Interior del Juno Beach Centre</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://www.memorial-caen.com/wp-content/uploads/2023/09/intro-teaser.jpg" alt="Memorial de Caen exterior" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Memorial de Caen — el mejor museo WWII de Francia</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://www.memorial-caen.com/wp-content/uploads/2023/06/guerre-mondiale.jpg" alt="Memorial de Caen interior" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Interior del Memorial de Caen</p></div>
+      </div>
+    </div>
+
+    <!-- MONT SAINT-MICHEL -->
+    <div class="section-heading">
+      <span class="text-2xl">⛪</span>
+      <h2>Mont Saint-Michel</h2>
+      <span class="section-badge bg-violet-900 text-violet-300">Día 5 · UNESCO</span>
+    </div>
+    <div class="photo-grid">
+      <div class="photo-card wide" onclick="openLightbox(this)">
+        <img src="https://images.pexels.com/photos/31870535/pexels-photo-31870535/free-photo-of-aerial-view-of-mont-saint-michel-france.jpeg" alt="Mont Saint-Michel aéreo" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Mont Saint-Michel — vista aérea (Patrimonio UNESCO)</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://images.pexels.com/photos/18334238/pexels-photo-18334238/free-photo-of-aerial-view-of-the-mont-saint-michel-abbey-normandy.jpeg" alt="Abadía Mont Saint-Michel" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">La Abadía benedictina del Mont Saint-Michel</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://images.pexels.com/photos/13625709/pexels-photo-13625709.jpeg" alt="Bahía Mont Saint-Michel" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">La bahía y la marea del Mont Saint-Michel</p></div>
+      </div>
+    </div>
+
+    <!-- DINAN & SAINT-MALO -->
+    <div class="section-heading">
+      <span class="text-2xl">🌊</span>
+      <h2>Dinan & Saint-Malo</h2>
+      <span class="section-badge bg-blue-900 text-blue-300">Día 5</span>
+    </div>
+    <div class="photo-grid">
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://www.dinan-capfrehel.com/wp-content/uploads/2022/06/dinan-cap-frehel-loic-lagarde-2020-24-1600x900-1656406298.jpg" alt="Dinan medieval" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Dinan — ciudad medieval bretona</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://asset-prod.france.fr/recrtb_ac3279_berthier_emmanuel_4f4ac5c8d0.jpg" alt="Puerto de Dinan" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Puerto fluvial de Dinan en el río Rance</p></div>
+      </div>
+      <div class="photo-card wide" onclick="openLightbox(this)">
+        <img src="https://images.pexels.com/photos/31707367/pexels-photo-31707367/free-photo-of-medieval-stone-fortress-by-the-sea-in-france.jpeg" alt="Murallas de Saint-Malo" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Saint-Malo — la ciudad amurallada frente al Atlántico</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://images.pexels.com/photos/29944808/pexels-photo-29944808/free-photo-of-charming-night-street-in-saint-malo.jpeg" alt="Saint-Malo de noche" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Calles de Saint-Malo al caer la noche</p></div>
+      </div>
+    </div>
+
+    <!-- NANTES -->
+    <div class="section-heading">
+      <span class="text-2xl">🐘</span>
+      <h2>Nantes</h2>
+      <span class="section-badge bg-slate-700 text-slate-300">Día 6 · Embarque Día 7</span>
+    </div>
+    <div class="photo-grid">
+      <div class="photo-card wide" onclick="openLightbox(this)">
+        <img src="https://www.lesmachines-nantes.fr/wp-content/uploads/2018/01/elephant_main.jpg" alt="Elefante Mecánico de Nantes" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">El Gran Elefante Mecánico de Les Machines de l'Île</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://www.lesmachines-nantes.fr/wp-content/uploads/2018/01/elephant_embarquement.jpg" alt="Subiendo al elefante" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Subiendo al Elefante (reservar turno con antelación)</p></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="https://loirelovers.fr/wp-content/uploads/2022/12/visit-elephant-nantes-machines-ile.jpeg" alt="Les Machines de l'Île" loading="lazy">
+        <div class="photo-overlay"><p class="photo-caption-text">Les Machines de l'Île — Nantes</p></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <footer class="text-center py-10 text-slate-600 text-sm border-t border-slate-800">
+    <p>© 2026 · Viaje a Normandía & Bretaña · Xmol</p>
+  </footer>
+
+  <script>
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      const caption = card.querySelector('.photo-caption-text');
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-img').alt = img.alt;
+      document.getElementById('lightbox-caption').textContent = caption ? caption.textContent : img.alt;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>

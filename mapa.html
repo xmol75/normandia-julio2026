@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa · Normandía 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up   { animation: fadeUp 0.6s ease-out forwards; }
+    .fade-up-2 { animation: fadeUp 0.6s 0.15s ease-out both; }
+
+    .map-img-wrapper {
+      box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .map-img-wrapper:hover {
+      transform: scale(1.01);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.22);
+    }
+
+    /* Timeline */
+    .tl-line {
+      position: absolute;
+      left: 16px; top: 32px; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #cbd5e1 80%, transparent);
+    }
+    .tl-dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      z-index: 1;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .tl-item { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 20px; position: relative; }
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .distance-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: #94a3b8;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- HEADER -->
+  <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white">
+    <div class="max-w-5xl mx-auto px-4 pt-8 pb-12">
+      <a href="index.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-6 text-sm font-medium">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver al inicio
+      </a>
+      <div class="flex items-center gap-4">
+        <div class="bg-lime-500 rounded-2xl p-3.5">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold">Mapa del Recorrido</h1>
+          <p class="text-slate-400 text-sm mt-1">Normandía & Bretaña · Ruta completa</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 -mt-4 pb-12">
+
+    <!-- MAPA -->
+    <div class="fade-up flex justify-center mb-12">
+      <div class="map-img-wrapper w-full max-w-2xl">
+        <img src="mapa.png" alt="Mapa del recorrido Normandía y Bretaña 2026" class="w-full block">
+      </div>
+    </div>
+
+    <!-- TIMELINE DE ETAPAS -->
+    <div class="fade-up-2 grid md:grid-cols-2 gap-8">
+
+      <!-- Col izquierda: Normandía -->
+      <div>
+        <h2 class="font-bold text-lg text-slate-700 mb-5 flex items-center gap-2">
+          <span class="bg-blue-100 text-blue-600 text-xs font-bold px-3 py-1 rounded-full">NORMANDÍA</span>
+          <span class="text-slate-400 text-sm font-normal">Días 1-4</span>
+        </h2>
+        <div class="relative pl-2">
+          <div class="tl-line"></div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-slate-700 text-white">✈</div>
+            <div class="pt-1">
+              <p class="font-semibold text-slate-800">París Orly</p>
+              <p class="text-slate-500 text-xs">Recogida de coches · Día 1</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-indigo-500 text-white text-xs">D1</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold text-slate-800">Rouen</p>
+                <span class="distance-tag">1h 15 min</span>
+              </div>
+              <p class="text-slate-500 text-xs">Catedral · Juana de Arco · Medieval</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-indigo-500 text-white text-xs">D1</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold text-slate-800">Honfleur 🛏️</p>
+                <span class="distance-tag">1h 30 min</span>
+              </div>
+              <p class="text-slate-500 text-xs">Puerto antiguo · Cena · Noche</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-teal-500 text-white text-xs">D2</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold text-slate-800">Deauville / Trouville</p>
+                <span class="distance-tag">20 min</span>
+              </div>
+              <p class="text-slate-500 text-xs">Playa · Casetas de colores · Estrellas</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-teal-500 text-white text-xs">D2</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold text-slate-800">Étretat</p>
+                <span class="distance-tag">45 min</span>
+              </div>
+              <p class="text-slate-500 text-xs">Acantilados · Arco natural · Mirador</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-blue-700 text-white text-xs font-bold">BASE</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-bold text-slate-800">Bayeux 🛏️×3</p>
+                <span class="distance-tag">1h 45 min</span>
+              </div>
+              <p class="text-slate-500 text-xs">Base central Días 2-4 · Tapiz medieval</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-red-600 text-white text-xs">D3</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold text-slate-800">Playas D-Day</p>
+                <span class="distance-tag">20-30 min c/u</span>
+              </div>
+              <p class="text-slate-500 text-xs">Omaha · Pointe du Hoc · Arromanches</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-orange-500 text-white text-xs">D4</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold text-slate-800">Utah & Juno Beach</p>
+                <span class="distance-tag">20-30 min</span>
+              </div>
+              <p class="text-slate-500 text-xs">Museos · Memorial canadiense</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-orange-500 text-white text-xs">D4</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold text-slate-800">Caen</p>
+                <span class="distance-tag">30 min</span>
+              </div>
+              <p class="text-slate-500 text-xs">Memorial WWII · Castillo Guillermo</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Col derecha: Bretaña + Nantes -->
+      <div>
+        <h2 class="font-bold text-lg text-slate-700 mb-5 flex items-center gap-2">
+          <span class="bg-violet-100 text-violet-600 text-xs font-bold px-3 py-1 rounded-full">BRETAÑA & LOIRA</span>
+          <span class="text-slate-400 text-sm font-normal">Días 5-7</span>
+        </h2>
+        <div class="relative pl-2">
+          <div class="tl-line"></div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-violet-600 text-white text-xs">D5</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold text-slate-800">Mont Saint-Michel ⛪</p>
+                <span class="distance-tag">1h 45 min</span>
+              </div>
+              <p class="text-slate-500 text-xs">UNESCO · Abadía · Murallas · 4-5h</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-violet-500 text-white text-xs">D5</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold text-slate-800">Dinan</p>
+                <span class="distance-tag">45 min</span>
+              </div>
+              <p class="text-slate-500 text-xs">Medieval · Murallas · Río Rance</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-blue-600 text-white text-xs">D5</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-semibold text-slate-800">Saint-Malo 🛏️</p>
+                <span class="distance-tag">30 min</span>
+              </div>
+              <p class="text-slate-500 text-xs">Murallas · Atardecer · Cena · Noche</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-blue-700 text-white text-xs">D6</div>
+            <div class="pt-1 flex-1">
+              <div class="flex items-center justify-between">
+                <p class="font-bold text-slate-800">Nantes 🐘 🛏️</p>
+                <span class="distance-tag">2h</span>
+              </div>
+              <p class="text-slate-500 text-xs">Elefante Mecánico · Castillo · Cena</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-blue-800 text-white text-xs">D7</div>
+            <div class="pt-1 flex-1">
+              <p class="font-bold text-slate-800">🚢 Embarque crucero</p>
+              <p class="text-slate-500 text-xs">18:00h · CroisiEurope · Castillos del Loira</p>
+              <div class="mt-1.5 text-xs text-slate-400">↓ 6 días por el Loira</div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot bg-emerald-600 text-white text-xs">🏁</div>
+            <div class="pt-1">
+              <p class="font-bold text-slate-800">Regreso a Nantes</p>
+              <p class="text-slate-500 text-xs">30 jul · Desembarque 10:00h · Vuelo a Palma</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen distancias -->
+    <div class="mt-10 fade-up-2 bg-white rounded-2xl shadow-md p-6">
+      <h3 class="font-bold text-slate-700 mb-4">Distancias clave en coche</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 text-sm">
+        <div class="bg-slate-50 rounded-xl p-3 text-center">
+          <p class="font-bold text-slate-800">Orly → Rouen</p>
+          <p class="text-slate-400 text-xs mt-0.5">~130 km · 1h 15 min</p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 text-center">
+          <p class="font-bold text-slate-800">Rouen → Honfleur</p>
+          <p class="text-slate-400 text-xs mt-0.5">~80 km · 1h 30 min</p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 text-center">
+          <p class="font-bold text-slate-800">Étretat → Bayeux</p>
+          <p class="text-slate-400 text-xs mt-0.5">~120 km · 1h 45 min</p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 text-center">
+          <p class="font-bold text-slate-800">Bayeux → Mont St-M</p>
+          <p class="text-slate-400 text-xs mt-0.5">~115 km · 1h 45 min</p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 text-center">
+          <p class="font-bold text-slate-800">Mont St-M → Dinan</p>
+          <p class="text-slate-400 text-xs mt-0.5">~55 km · 45 min</p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 text-center">
+          <p class="font-bold text-slate-800">Dinan → Saint-Malo</p>
+          <p class="text-slate-400 text-xs mt-0.5">~30 km · 30 min</p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 text-center">
+          <p class="font-bold text-slate-800">Saint-Malo → Nantes</p>
+          <p class="text-slate-400 text-xs mt-0.5">~170 km · 2h</p>
+        </div>
+        <div class="bg-blue-50 rounded-xl p-3 text-center">
+          <p class="font-bold text-blue-800">Total recorrido</p>
+          <p class="text-blue-600 text-xs mt-0.5">~900 km · 6 días</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="text-center py-10 text-slate-400 text-sm">
+    <p>© 2026 · Viaje a Normandía & Bretaña · Xmol</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Itinerario · Normandía 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+    .playfair { font-family: 'Playfair Display', serif; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up   { animation: fadeUp 0.6s ease-out forwards; }
+    .fade-up-2 { animation: fadeUp 0.6s 0.1s ease-out both; }
+
+    /* Timeline connector */
+    .day-block { position: relative; }
+    .day-block:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 56px;
+      bottom: -16px;
+      width: 2px;
+      background: linear-gradient(to bottom, #cbd5e1, transparent);
+      z-index: 0;
+    }
+
+    .day-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      transition: box-shadow 0.2s ease;
+    }
+    .day-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+    }
+    .activity-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    /* Special D7 */
+    .d7-card {
+      background: linear-gradient(135deg, #0a3d62, #1a6fa8);
+      color: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(10,61,98,0.3);
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- HEADER -->
+  <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white">
+    <div class="max-w-3xl mx-auto px-4 pt-8 pb-12">
+      <a href="index.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-6 text-sm font-medium">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver al inicio
+      </a>
+      <div class="flex items-center gap-4">
+        <div class="bg-sky-500 rounded-2xl p-3.5">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold">Itinerario</h1>
+          <p class="text-slate-400 text-sm mt-1">19 – 25 julio 2026 · 7 días · 9 viajeros</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-3xl mx-auto px-4 -mt-4 pb-12 space-y-5 fade-up">
+
+    <!-- DÍA 1 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="flex items-center gap-0">
+          <div class="bg-indigo-600 text-white px-5 py-4 flex flex-col items-center justify-center min-w-[72px]">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Día</span>
+            <span class="text-3xl font-extrabold leading-none">1</span>
+            <span class="text-xs opacity-70 mt-1">Sáb</span>
+          </div>
+          <div class="px-5 py-3 border-b border-slate-100 flex-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-indigo-600 text-xs font-bold uppercase tracking-wider">19 julio 2026</p>
+                <h2 class="font-bold text-xl text-slate-800">Palma → Rouen → Honfleur ✈️</h2>
+              </div>
+              <span class="text-3xl">✈️</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-4 space-y-1">
+          <div class="activity-item">
+            <div class="activity-dot bg-indigo-400"></div>
+            <p class="text-slate-700 text-sm"><strong>Vuelo VY6941</strong> · PMI 08:50 → ORY 10:55 · Recogida de 2 coches en Orly</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-indigo-400"></div>
+            <p class="text-slate-700 text-sm">🏰 <strong>Rouen</strong> (~1h15): Catedral Notre-Dame, Plaza de Juana de Arco, casas medievales de entramado</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-indigo-400"></div>
+            <p class="text-slate-700 text-sm">⚓ <strong>Honfleur</strong> (~1h30): Vieux Bassin, iglesia Sainte-Catherine, cena en el puerto</p>
+          </div>
+          <div class="mt-3 inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 text-xs font-semibold px-3 py-1.5 rounded-full">
+            🛏️ Noche en Honfleur
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÍA 2 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="flex items-center gap-0">
+          <div class="bg-teal-600 text-white px-5 py-4 flex flex-col items-center justify-center min-w-[72px]">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Día</span>
+            <span class="text-3xl font-extrabold leading-none">2</span>
+            <span class="text-xs opacity-70 mt-1">Dom</span>
+          </div>
+          <div class="px-5 py-3 border-b border-slate-100 flex-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-teal-600 text-xs font-bold uppercase tracking-wider">20 julio 2026</p>
+                <h2 class="font-bold text-xl text-slate-800">Honfleur → Deauville → Étretat → Bayeux</h2>
+              </div>
+              <span class="text-3xl">🌊</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-4 space-y-1">
+          <div class="activity-item">
+            <div class="activity-dot bg-teal-400"></div>
+            <p class="text-slate-700 text-sm">⚓ <strong>Honfleur</strong> mañana: mercado, callejuelas medievales, iglesia de madera</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-teal-400"></div>
+            <p class="text-slate-700 text-sm">🎬 <strong>Deauville / Trouville</strong> (~20 min): playa con casetas de colores, paseo de las estrellas de cine</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-teal-400"></div>
+            <p class="text-slate-700 text-sm">🪨 <strong>Étretat</strong> (~45 min): acantilados, arco natural, mirador, playa de guijarros</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-teal-400"></div>
+            <p class="text-slate-700 text-sm">🚗 Traslado a <strong>Bayeux</strong> (~1h45) — base para los próximos 3 días</p>
+          </div>
+          <div class="mt-3 inline-flex items-center gap-1.5 bg-teal-50 text-teal-700 text-xs font-semibold px-3 py-1.5 rounded-full">
+            🛏️ Noche en Bayeux
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÍA 3 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="flex items-center gap-0">
+          <div class="bg-red-600 text-white px-5 py-4 flex flex-col items-center justify-center min-w-[72px]">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Día</span>
+            <span class="text-3xl font-extrabold leading-none">3</span>
+            <span class="text-xs opacity-70 mt-1">Lun</span>
+          </div>
+          <div class="px-5 py-3 border-b border-slate-100 flex-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-red-600 text-xs font-bold uppercase tracking-wider">21 julio 2026</p>
+                <h2 class="font-bold text-xl text-slate-800">Bayeux + Playas del Desembarco</h2>
+              </div>
+              <span class="text-3xl">🎖️</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-4 space-y-1">
+          <div class="activity-item">
+            <div class="activity-dot bg-red-400"></div>
+            <p class="text-slate-700 text-sm">🏰 <strong>Bayeux</strong> mañana: Tapiz de Bayeux (70m bordados del s.XI), Catedral medieval, centro histórico</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-red-400"></div>
+            <p class="text-slate-700 text-sm">🏖️ <strong>Omaha Beach</strong>: la playa más icónica del desembarco del 6 de junio de 1944</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-red-400"></div>
+            <p class="text-slate-700 text-sm">🪦 <strong>Cementerio americano</strong>: 9.388 cruces blancas — momento impactante para todas las edades</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-red-400"></div>
+            <p class="text-slate-700 text-sm">🪨 <strong>Pointe du Hoc</strong>: cráteres de bombas aún visibles, acantilados que escalaron los Rangers</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-red-400"></div>
+            <p class="text-slate-700 text-sm">⚓ <strong>Arromanches</strong>: restos del puerto artificial aliado construido en 48h, museo circular panorámico</p>
+          </div>
+          <div class="mt-3 inline-flex items-center gap-1.5 bg-red-50 text-red-700 text-xs font-semibold px-3 py-1.5 rounded-full">
+            🛏️ Noche en Bayeux
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÍA 4 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="flex items-center gap-0">
+          <div class="bg-orange-500 text-white px-5 py-4 flex flex-col items-center justify-center min-w-[72px]">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Día</span>
+            <span class="text-3xl font-extrabold leading-none">4</span>
+            <span class="text-xs opacity-70 mt-1">Mar</span>
+          </div>
+          <div class="px-5 py-3 border-b border-slate-100 flex-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-orange-500 text-xs font-bold uppercase tracking-wider">22 julio 2026</p>
+                <h2 class="font-bold text-xl text-slate-800">Utah Beach · Juno Beach · Caen</h2>
+              </div>
+              <span class="text-3xl">🏛️</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-4 space-y-1">
+          <div class="activity-item">
+            <div class="activity-dot bg-orange-400"></div>
+            <p class="text-slate-700 text-sm">🏖️ <strong>Utah Beach</strong>: museo con tanques Sherman y aviones reales del desembarco</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-orange-400"></div>
+            <p class="text-slate-700 text-sm">🍁 <strong>Juno Beach Centre</strong>: memorial canadiense del desembarco, muy bien documentado</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-orange-400"></div>
+            <p class="text-slate-700 text-sm">🏛️ <strong>Memorial de Caen</strong> (~30 min): el mejor museo WWII de Francia, 2-3h — <strong>reservar entradas online</strong></p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-orange-400"></div>
+            <p class="text-slate-700 text-sm">🏰 Castillo de Guillermo el Conquistador (gratuito)</p>
+          </div>
+          <div class="mt-3 inline-flex items-center gap-1.5 bg-orange-50 text-orange-700 text-xs font-semibold px-3 py-1.5 rounded-full">
+            🛏️ Noche en Bayeux
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÍA 5 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="flex items-center gap-0">
+          <div class="bg-violet-600 text-white px-5 py-4 flex flex-col items-center justify-center min-w-[72px]">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Día</span>
+            <span class="text-3xl font-extrabold leading-none">5</span>
+            <span class="text-xs opacity-70 mt-1">Mié</span>
+          </div>
+          <div class="px-5 py-3 border-b border-slate-100 flex-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-violet-600 text-xs font-bold uppercase tracking-wider">23 julio 2026</p>
+                <h2 class="font-bold text-xl text-slate-800">Mont Saint-Michel → Dinan → Saint-Malo</h2>
+              </div>
+              <span class="text-3xl">⛪</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-4 space-y-1">
+          <div class="flex items-center gap-2 mb-2 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <p class="text-amber-700 text-xs font-semibold">Salida desde Bayeux antes de las 8:00h</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-violet-400"></div>
+            <p class="text-slate-700 text-sm">⛪ <strong>Mont Saint-Michel</strong> (~1h45): UNESCO, Abadía benedictina, murallas medievales, 4-5h. <strong>Entradas online obligatorias</strong></p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-violet-400"></div>
+            <p class="text-slate-700 text-sm">🏰 <strong>Dinan</strong> (~45 min): el pueblo medieval más bonito de Bretaña, murallas, puerto fluvial en el río Rance</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-violet-400"></div>
+            <p class="text-slate-700 text-sm">🌊 <strong>Saint-Malo</strong> (~30 min): paseo por las murallas al atardecer, cena con vistas al Atlántico</p>
+          </div>
+          <div class="mt-3 inline-flex items-center gap-1.5 bg-violet-50 text-violet-700 text-xs font-semibold px-3 py-1.5 rounded-full">
+            🛏️ Noche en Saint-Malo
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÍA 6 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="flex items-center gap-0">
+          <div class="bg-blue-600 text-white px-5 py-4 flex flex-col items-center justify-center min-w-[72px]">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Día</span>
+            <span class="text-3xl font-extrabold leading-none">6</span>
+            <span class="text-xs opacity-70 mt-1">Jue</span>
+          </div>
+          <div class="px-5 py-3 border-b border-slate-100 flex-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-blue-600 text-xs font-bold uppercase tracking-wider">24 julio 2026</p>
+                <h2 class="font-bold text-xl text-slate-800">Saint-Malo → Nantes 🐘</h2>
+              </div>
+              <span class="text-3xl">🐘</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-4 space-y-1">
+          <div class="activity-item">
+            <div class="activity-dot bg-blue-400"></div>
+            <p class="text-slate-700 text-sm">🌊 <strong>Saint-Malo</strong> mañana: playa, Fort National si baja la marea, último paseo por las murallas</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-blue-400"></div>
+            <p class="text-slate-700 text-sm">🚗 <strong>Nantes</strong> (~2h): llegada al mediodía</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-blue-400"></div>
+            <p class="text-slate-700 text-sm">🐘 <strong>Les Machines de l'Île</strong>: El Gran Elefante Mecánico — <strong>reservar turno online</strong></p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-blue-400"></div>
+            <p class="text-slate-700 text-sm">🏰 Castillo de los Duques de Bretaña</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-blue-400"></div>
+            <p class="text-slate-700 text-sm">🍽️ Cena de despedida del road trip</p>
+          </div>
+          <div class="mt-3 inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1.5 rounded-full">
+            🛏️ Noche en Nantes
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÍA 7 — especial -->
+    <div class="day-block">
+      <div class="d7-card">
+        <div class="flex items-center gap-0">
+          <div class="bg-white/10 px-5 py-4 flex flex-col items-center justify-center min-w-[72px]">
+            <span class="text-xs font-bold uppercase tracking-wider text-white/70">Día</span>
+            <span class="text-3xl font-extrabold leading-none text-white">7</span>
+            <span class="text-xs text-white/60 mt-1">Vie</span>
+          </div>
+          <div class="px-5 py-3 flex-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-blue-200 text-xs font-bold uppercase tracking-wider">25 julio 2026</p>
+                <h2 class="font-bold text-2xl text-white">¡Embarque del crucero! 🚢</h2>
+              </div>
+              <span class="text-4xl">🥂</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-4 space-y-1.5 border-t border-white/10">
+          <div class="activity-item">
+            <div class="activity-dot bg-blue-300 mt-1.5"></div>
+            <p class="text-blue-100 text-sm">Desayuno en el hotel</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-blue-300 mt-1.5"></div>
+            <p class="text-blue-100 text-sm"><strong class="text-white">Embarque a las 18:00h</strong> en Nantes · CroisiEurope · Ref. NSN_PP</p>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot bg-blue-300 mt-1.5"></div>
+            <p class="text-blue-100 text-sm">Cóctel de bienvenida · Primera cena a bordo · Rumbo al Loira y los Castillos</p>
+          </div>
+          <div class="mt-3">
+            <a href="crucero.html" class="inline-flex items-center gap-2 bg-white text-blue-800 font-bold px-4 py-2 rounded-xl text-sm hover:bg-blue-50 transition-colors">
+              Ver programa del crucero
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLA RESUMEN -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden mt-8 fade-up-2">
+      <div class="bg-slate-700 px-6 py-4">
+        <h3 class="text-white font-bold">Resumen del viaje</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200">
+              <th class="text-left px-4 py-3 text-slate-500 font-semibold">Día</th>
+              <th class="text-left px-4 py-3 text-slate-500 font-semibold">Fecha</th>
+              <th class="text-left px-4 py-3 text-slate-500 font-semibold">Ruta</th>
+              <th class="text-left px-4 py-3 text-slate-500 font-semibold">Noche</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold text-indigo-600">D1</td><td class="px-4 py-3 text-slate-600">Sáb 19 jul</td><td class="px-4 py-3 text-slate-700">Palma ✈ Orly → Rouen → Honfleur</td><td class="px-4 py-3 font-medium">Honfleur</td></tr>
+            <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold text-teal-600">D2</td><td class="px-4 py-3 text-slate-600">Dom 20 jul</td><td class="px-4 py-3 text-slate-700">Honfleur → Deauville → Étretat → Bayeux</td><td class="px-4 py-3 font-medium">Bayeux</td></tr>
+            <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold text-red-600">D3</td><td class="px-4 py-3 text-slate-600">Lun 21 jul</td><td class="px-4 py-3 text-slate-700">Bayeux · Omaha · Pointe du Hoc · Arromanches</td><td class="px-4 py-3 font-medium">Bayeux</td></tr>
+            <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold text-orange-600">D4</td><td class="px-4 py-3 text-slate-600">Mar 22 jul</td><td class="px-4 py-3 text-slate-700">Utah Beach · Juno Beach · Caen</td><td class="px-4 py-3 font-medium">Bayeux</td></tr>
+            <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold text-violet-600">D5</td><td class="px-4 py-3 text-slate-600">Mié 23 jul</td><td class="px-4 py-3 text-slate-700">Mont Saint-Michel → Dinan → Saint-Malo</td><td class="px-4 py-3 font-medium">Saint-Malo</td></tr>
+            <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold text-blue-600">D6</td><td class="px-4 py-3 text-slate-600">Jue 24 jul</td><td class="px-4 py-3 text-slate-700">Saint-Malo → Nantes (Machines de l'Île)</td><td class="px-4 py-3 font-medium">Nantes</td></tr>
+            <tr class="bg-blue-50"><td class="px-4 py-3 font-bold text-blue-800">D7</td><td class="px-4 py-3 text-slate-600">Vie 25 jul</td><td class="px-4 py-3 text-slate-700">Nantes 🚢 Embarque crucero fluvial 18:00h</td><td class="px-4 py-3 font-medium text-blue-700">A bordo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Reservas urgentes -->
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 fade-up-2">
+      <h3 class="font-bold text-amber-800 mb-3 flex items-center gap-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+        Reservas urgentes — julio es temporada alta
+      </h3>
+      <div class="grid sm:grid-cols-2 gap-2 text-sm text-amber-800">
+        <div class="flex items-center gap-2">⚠️ Coches de alquiler en Orly (SIXT/Europcar/Hertz)</div>
+        <div class="flex items-center gap-2">⚠️ Abadía del Mont Saint-Michel (online obligatorio)</div>
+        <div class="flex items-center gap-2">⚠️ Memorial de Caen (entradas online)</div>
+        <div class="flex items-center gap-2">⚠️ Les Machines de l'Île, Nantes (aforo limitado)</div>
+        <div class="flex items-center gap-2">⚠️ Hoteles: Honfleur, Bayeux, Saint-Malo</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="text-center py-10 text-slate-400 text-sm">
+    <p>© 2026 · Viaje a Normandía & Bretaña · Xmol</p>
+  </footer>
+</body>
+</html>
