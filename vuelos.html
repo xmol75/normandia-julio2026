@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vuelos · Normandía 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+
+    /* Boarding pass */
+    .boarding-pass {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      position: relative;
+    }
+    .boarding-pass::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #FFD700, #FFA500);
+    }
+    .airport-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      letter-spacing: -1px;
+    }
+    .tear-line {
+      border-left: 3px dashed #e2e8f0;
+      position: relative;
+    }
+    .tear-circle-top {
+      width: 28px; height: 28px;
+      background: #f1f5f9;
+      border-radius: 50%;
+      position: absolute;
+      top: -14px; left: -14px;
+    }
+    .tear-circle-bottom {
+      width: 28px; height: 28px;
+      background: #f1f5f9;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -14px; left: -14px;
+    }
+
+    /* Vueling brand */
+    .vueling-stripe {
+      background: linear-gradient(135deg, #FFD700 0%, #FFC200 100%);
+    }
+
+    /* Cruise card */
+    .cruise-card {
+      background: linear-gradient(135deg, #0f4c81 0%, #1a6fa8 50%, #2389c8 100%);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(15,76,129,0.3);
+      overflow: hidden;
+      position: relative;
+    }
+    .cruise-card::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .wave-decoration {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80'%3E%3Cpath d='M0,40 C150,80 350,0 600,40 C850,80 1050,0 1200,40 L1200,80 L0,80 Z' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E") no-repeat bottom;
+      background-size: cover;
+    }
+
+    .info-pill {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .status-confirmed { background: #dcfce7; color: #166534; }
+    .status-pending { background: #fef9c3; color: #854d0e; }
+
+    /* Plane animation */
+    @keyframes flyAcross {
+      0% { transform: translateX(-10px); }
+      100% { transform: translateX(10px); }
+    }
+    .plane-animate {
+      animation: flyAcross 2s ease-in-out infinite alternate;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.6s ease-out forwards; }
+    .fade-up-2 { animation: fadeUp 0.6s 0.15s ease-out both; }
+    .fade-up-3 { animation: fadeUp 0.6s 0.3s ease-out both; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Header -->
+  <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white">
+    <div class="max-w-4xl mx-auto px-4 py-8">
+      <a href="index.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-6 text-sm font-medium">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver al inicio
+      </a>
+      <div class="flex items-center gap-4">
+        <div class="bg-indigo-500 rounded-2xl p-3">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold">Vuelos</h1>
+          <p class="text-slate-400 text-sm mt-1">Normandía & Bretaña · Julio 2026</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-4 py-10 space-y-10">
+
+    <!-- SECCIÓN: VUELO IDA -->
+    <section class="fade-up">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Vuelo de ida</span>
+        <div class="h-px bg-slate-200 flex-1"></div>
+        <span class="status-confirmed text-xs font-semibold px-3 py-1 rounded-full">✓ Confirmado</span>
+      </div>
+
+      <!-- Boarding Pass -->
+      <div class="boarding-pass">
+        <div class="flex flex-col md:flex-row">
+
+          <!-- Main section -->
+          <div class="flex-1 p-8">
+            <!-- Airline -->
+            <div class="flex items-center justify-between mb-8">
+              <div class="flex items-center gap-3">
+                <div class="vueling-stripe w-10 h-10 rounded-xl flex items-center justify-center">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                </div>
+                <div>
+                  <p class="font-bold text-slate-800 text-lg leading-none">vueling</p>
+                  <p class="text-slate-400 text-xs mt-0.5">Aerolínea low cost</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-mono font-bold text-slate-800 text-lg tracking-wider">VY6941</p>
+                <p class="text-slate-400 text-xs">Nº de vuelo</p>
+              </div>
+            </div>
+
+            <!-- Route -->
+            <div class="flex items-center gap-4 mb-8">
+              <div class="flex-1">
+                <p class="text-slate-400 text-xs mb-1">Salida</p>
+                <p class="airport-code text-5xl text-slate-800 mb-1">PMI</p>
+                <p class="text-slate-600 text-sm font-medium">Palma de Mallorca</p>
+                <p class="text-slate-400 text-xs">España</p>
+              </div>
+              <div class="flex flex-col items-center gap-1 px-4">
+                <div class="text-slate-300 text-xs">2h 05m</div>
+                <div class="flex items-center gap-1 w-full">
+                  <div class="h-px bg-slate-300 flex-1"></div>
+                  <svg class="plane-animate text-indigo-500" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                  </svg>
+                  <div class="h-px bg-slate-300 flex-1"></div>
+                </div>
+                <div class="text-slate-300 text-xs">directo</div>
+              </div>
+              <div class="flex-1 text-right">
+                <p class="text-slate-400 text-xs mb-1">Llegada</p>
+                <p class="airport-code text-5xl text-slate-800 mb-1">ORY</p>
+                <p class="text-slate-600 text-sm font-medium">París Orly</p>
+                <p class="text-slate-400 text-xs">Francia</p>
+              </div>
+            </div>
+
+            <!-- Details row -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-100">
+              <div>
+                <p class="text-slate-400 text-xs mb-1">Fecha</p>
+                <p class="font-semibold text-slate-800">Dom 19 Jul 2026</p>
+              </div>
+              <div class="text-center">
+                <p class="text-slate-400 text-xs mb-1">Hora salida</p>
+                <p class="font-mono font-bold text-2xl text-indigo-600">08:50</p>
+              </div>
+              <div class="text-right">
+                <p class="text-slate-400 text-xs mb-1">Hora llegada</p>
+                <p class="font-mono font-bold text-2xl text-indigo-600">10:55</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stub section -->
+          <div class="tear-line md:w-48 bg-slate-50 p-6 flex flex-col justify-between relative">
+            <div class="tear-circle-top hidden md:block"></div>
+            <div class="tear-circle-bottom hidden md:block"></div>
+            <div>
+              <p class="text-slate-400 text-xs mb-3 uppercase tracking-wider font-medium">Pasajeros</p>
+              <div class="flex items-center gap-2 mb-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="font-bold text-slate-800 text-lg">9</span>
+                <span class="text-slate-500 text-sm">personas</span>
+              </div>
+              <p class="text-slate-400 text-xs">2 familias</p>
+            </div>
+            <div class="border-t border-dashed border-slate-300 pt-4 mt-4">
+              <p class="text-slate-400 text-xs mb-1 uppercase tracking-wider font-medium">Estado</p>
+              <div class="flex items-center gap-1.5">
+                <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                <span class="text-green-700 font-semibold text-sm">Confirmado</span>
+              </div>
+            </div>
+            <!-- Barcode decorative -->
+            <div class="mt-4">
+              <svg viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg" class="w-full opacity-20">
+                <rect x="0" y="0" width="3" height="40" fill="#334155"/>
+                <rect x="5" y="0" width="1" height="40" fill="#334155"/>
+                <rect x="8" y="0" width="4" height="40" fill="#334155"/>
+                <rect x="14" y="0" width="2" height="40" fill="#334155"/>
+                <rect x="18" y="0" width="1" height="40" fill="#334155"/>
+                <rect x="21" y="0" width="3" height="40" fill="#334155"/>
+                <rect x="26" y="0" width="1" height="40" fill="#334155"/>
+                <rect x="29" y="0" width="4" height="40" fill="#334155"/>
+                <rect x="35" y="0" width="2" height="40" fill="#334155"/>
+                <rect x="39" y="0" width="1" height="40" fill="#334155"/>
+                <rect x="42" y="0" width="3" height="40" fill="#334155"/>
+                <rect x="47" y="0" width="2" height="40" fill="#334155"/>
+                <rect x="51" y="0" width="1" height="40" fill="#334155"/>
+                <rect x="54" y="0" width="4" height="40" fill="#334155"/>
+                <rect x="60" y="0" width="1" height="40" fill="#334155"/>
+                <rect x="63" y="0" width="3" height="40" fill="#334155"/>
+                <rect x="68" y="0" width="2" height="40" fill="#334155"/>
+                <rect x="72" y="0" width="1" height="40" fill="#334155"/>
+                <rect x="75" y="0" width="4" height="40" fill="#334155"/>
+                <rect x="81" y="0" width="1" height="40" fill="#334155"/>
+                <rect x="84" y="0" width="3" height="40" fill="#334155"/>
+                <rect x="89" y="0" width="2" height="40" fill="#334155"/>
+                <rect x="93" y="0" width="4" height="40" fill="#334155"/>
+                <rect x="99" y="0" width="1" height="40" fill="#334155"/>
+              </svg>
+              <p class="font-mono text-xs text-slate-400 text-center mt-1">VY6941 · PMI-ORY</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom info bar -->
+        <div class="bg-slate-50 px-8 py-4 flex flex-wrap gap-6 border-t border-slate-100">
+          <div class="flex items-center gap-2 text-slate-600 text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Duración: <strong>2h 05min</strong></span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-600 text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>Vuelo <strong>directo</strong></span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-600 text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>CDG → Normandía: <strong>~2h en coche</strong></span>
+          </div>
+          <div class="ml-auto flex items-center gap-2 text-amber-700 text-sm font-medium">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            <span>Llegar a Rouen a las ~13h</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nota ORY vs CDG -->
+      <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4 flex gap-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" class="flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <div>
+          <p class="text-amber-800 font-semibold text-sm">Nota: París Orly (ORY), no Charles de Gaulle</p>
+          <p class="text-amber-700 text-sm mt-0.5">Orly está al sur de París. Para ir a Normandía, tomad la <strong>A13 dirección Rouen</strong>. Tiempo estimado: 2h hasta Rouen, 2h30 hasta Honfleur. Alquiler de coches en el aeropuerto de Orly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: VUELO DE VUELTA -->
+    <section class="fade-up-2">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Vuelo de vuelta</span>
+        <div class="h-px bg-slate-200 flex-1"></div>
+        <span class="status-pending text-xs font-semibold px-3 py-1 rounded-full">⏳ Por confirmar</span>
+      </div>
+
+      <div class="boarding-pass opacity-60">
+        <div class="p-8 flex items-center justify-center gap-6 text-slate-400">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div>
+            <p class="font-semibold text-slate-500 text-lg">Vuelo de regreso pendiente</p>
+            <p class="text-sm mt-1">El crucero fluvial finaliza en fecha por determinar.<br>Añadir vuelo de vuelta una vez confirmado el crucero.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: CRUCERO FLUVIAL -->
+    <section class="fade-up-3">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">🚢 Crucero fluvial</span>
+        <div class="h-px bg-slate-200 flex-1"></div>
+        <span class="status-pending text-xs font-semibold px-3 py-1 rounded-full">⏳ Información pendiente</span>
+      </div>
+
+      <div class="cruise-card relative overflow-hidden">
+        <div class="wave-decoration"></div>
+
+        <!-- Header del crucero -->
+        <div class="px-8 pt-8 pb-6 relative z-10">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="bg-white/20 rounded-xl p-2.5">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1"/>
+                    <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.3.4 4.6 1.62 6.38"/>
+                    <path d="M10 5.7V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.7l-2 .8-2-.8z"/>
+                    <path d="M10 9.7V8a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.7l-2 .8-2-.8z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-white/70 text-xs uppercase tracking-widest font-medium">Crucero fluvial · Loire / Bretaña</p>
+                  <p class="text-white font-bold text-2xl">Salida desde Nantes</p>
+                </div>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-white/60 text-xs uppercase tracking-wider">Fecha embarque</p>
+              <p class="text-white font-bold text-xl">25 Jul 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info pills grid -->
+        <div class="px-8 pb-8 grid grid-cols-2 md:grid-cols-4 gap-3 relative z-10">
+          <div class="info-pill">
+            <p class="text-white/60 text-xs uppercase tracking-wider mb-1">Puerto salida</p>
+            <p class="text-white font-semibold">Nantes</p>
+            <p class="text-white/50 text-xs">25 julio 2026</p>
+          </div>
+          <div class="info-pill">
+            <p class="text-white/60 text-xs uppercase tracking-wider mb-1">Duración</p>
+            <p class="text-white font-semibold">Por confirmar</p>
+            <p class="text-white/50 text-xs">Días a determinar</p>
+          </div>
+          <div class="info-pill">
+            <p class="text-white/60 text-xs uppercase tracking-wider mb-1">Compañía</p>
+            <p class="text-white font-semibold">Por confirmar</p>
+            <p class="text-white/50 text-xs">Añadir operador</p>
+          </div>
+          <div class="info-pill">
+            <p class="text-white/60 text-xs uppercase tracking-wider mb-1">Cabinas</p>
+            <p class="text-white font-semibold">Por confirmar</p>
+            <p class="text-white/50 text-xs">9 pasajeros</p>
+          </div>
+        </div>
+
+        <!-- Pending notice -->
+        <div class="mx-8 mb-8 bg-white/10 border border-white/20 rounded-xl p-4 flex items-center gap-3 relative z-10">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" class="flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <p class="text-white/80 text-sm">Pendiente de añadir detalles del crucero: compañía naviera, itinerario de escalas, número de cabina y documentación. <strong class="text-white">Envíame la información cuando la tengas.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: ALQUILER DE COCHES -->
+    <section class="fade-up-3">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">🚗 Alquiler de coches</span>
+        <div class="h-px bg-slate-200 flex-1"></div>
+        <span class="status-pending text-xs font-semibold px-3 py-1 rounded-full">⚠️ Reservar urgente</span>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="bg-orange-50 border-b border-orange-100 px-6 py-4 flex items-center gap-3">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><path d="M19 17H5v-3l2-6h10l2 6v3zM3 17h1M20 17h1M6 13h12"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+          <p class="text-orange-800 font-semibold text-sm">Julio es temporada alta — las minivans se agotan pronto</p>
+        </div>
+        <div class="p-6 grid md:grid-cols-2 gap-6">
+          <div class="border border-slate-200 rounded-xl p-5">
+            <p class="font-semibold text-slate-700 mb-1">Vehículo 1</p>
+            <p class="text-slate-500 text-sm mb-3">Familia A (5 personas) · SUV o monovolumen 7 plazas</p>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500 text-sm">SIXT / Europcar / Hertz · Orly</span>
+              <span class="status-pending text-xs font-semibold px-2 py-1 rounded-full">Por reservar</span>
+            </div>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-5">
+            <p class="font-semibold text-slate-700 mb-1">Vehículo 2</p>
+            <p class="text-slate-500 text-sm mb-3">Familia B (4 personas) · SUV o berlina grande</p>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500 text-sm">SIXT / Europcar / Hertz · Orly</span>
+              <span class="status-pending text-xs font-semibold px-2 py-1 rounded-full">Por reservar</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-6 pb-6 flex gap-3">
+          <a href="https://www.sixt.es" target="_blank" class="flex-1 text-center bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm hover:bg-slate-700 transition-colors">SIXT Orly →</a>
+          <a href="https://www.europcar.es" target="_blank" class="flex-1 text-center bg-slate-100 text-slate-700 font-semibold py-2.5 rounded-xl text-sm hover:bg-slate-200 transition-colors">Europcar →</a>
+          <a href="https://www.hertz.es" target="_blank" class="flex-1 text-center bg-slate-100 text-slate-700 font-semibold py-2.5 rounded-xl text-sm hover:bg-slate-200 transition-colors">Hertz →</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="text-center py-10 text-slate-400 text-sm">
+    <p>© 2026 · Viaje a Normandía & Bretaña · Xmol</p>
+  </footer>
+</body>
+</html>
