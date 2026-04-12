@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playas del Desembarco · Normandía 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+    .playfair { font-family: 'Playfair Display', serif; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up   { animation: fadeUp 0.6s ease-out forwards; }
+    .fade-up-2 { animation: fadeUp 0.6s 0.1s ease-out both; }
+    .beach-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: box-shadow 0.2s ease; }
+    .beach-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- HEADER -->
+  <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white">
+    <div class="max-w-3xl mx-auto px-4 pt-8 pb-12">
+      <a href="index.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-6 text-sm font-medium">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver al inicio
+      </a>
+      <div class="flex items-center gap-4">
+        <div class="bg-red-700 rounded-2xl p-3.5">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold playfair">Playas del Desembarco</h1>
+          <p class="text-slate-400 text-sm mt-1">D-Day · 6 junio 1944 · Operación Overlord</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-3xl mx-auto px-4 -mt-4 pb-12 space-y-6 fade-up">
+
+    <!-- CONTEXTO HISTÓRICO -->
+    <div class="bg-slate-800 text-white rounded-2xl p-6 shadow-xl">
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-1 h-6 bg-red-500 rounded-full"></div>
+        <h2 class="font-bold text-lg">La mayor operación anfibia de la historia</h2>
+      </div>
+      <p class="text-slate-300 text-sm leading-relaxed mb-4">
+        El <strong class="text-white">6 de junio de 1944</strong>, la <strong class="text-white">Operación Overlord</strong> cambió el curso de la Segunda Guerra Mundial. Más de <strong class="text-white">156.000 soldados aliados</strong> desembarcaron simultáneamente en cinco playas de la costa normanda, en el mayor despliegue anfibio jamás ejecutado: 5.000 barcos, 11.000 aviones y paracaidistas lanzados en la oscuridad.
+      </p>
+      <p class="text-slate-300 text-sm leading-relaxed">
+        El precio fue brutal: miles de bajas en pocas horas. Pero al caer la noche del 6 de junio, los aliados tenían una cabeza de playa. En menos de un año, la guerra en Europa habría terminado.
+      </p>
+      <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+        <div class="bg-white/10 rounded-xl p-3">
+          <p class="text-2xl font-bold text-red-400">156K</p>
+          <p class="text-xs text-slate-400 mt-1">Soldados aliados</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3">
+          <p class="text-2xl font-bold text-red-400">5.000</p>
+          <p class="text-xs text-slate-400 mt-1">Barcos</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3">
+          <p class="text-2xl font-bold text-red-400">5</p>
+          <p class="text-xs text-slate-400 mt-1">Playas de asalto</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAPA ORIENTATIVO -->
+    <div class="bg-white rounded-2xl shadow-md p-5">
+      <h3 class="font-bold text-slate-700 mb-3 flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+        Distribución de las playas (Oeste → Este)
+      </h3>
+      <div class="flex items-center gap-1 flex-wrap text-xs font-semibold">
+        <span class="bg-blue-100 text-blue-700 px-2.5 py-1.5 rounded-full">🇺🇸 Utah</span>
+        <span class="text-slate-400">→</span>
+        <span class="bg-red-100 text-red-700 px-2.5 py-1.5 rounded-full">🇺🇸 Omaha ⭐</span>
+        <span class="text-slate-400">→</span>
+        <span class="bg-amber-100 text-amber-700 px-2.5 py-1.5 rounded-full">🇺🇸 Pointe du Hoc</span>
+        <span class="text-slate-400">→</span>
+        <span class="bg-rose-100 text-rose-700 px-2.5 py-1.5 rounded-full">🇬🇧 Gold/Arromanches</span>
+        <span class="text-slate-400">→</span>
+        <span class="bg-red-100 text-red-800 px-2.5 py-1.5 rounded-full">🇨🇦 Juno</span>
+      </div>
+      <a href="https://www.google.com/maps/search/Playas+del+Desembarco+Normandia+Francia" target="_blank" class="mt-3 inline-flex items-center gap-1.5 text-slate-500 text-xs hover:text-slate-700 transition-colors">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Ver zona en Google Maps →
+      </a>
+    </div>
+
+    <!-- PLAYA 1: UTAH BEACH -->
+    <div class="beach-card">
+      <div class="relative h-52 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80" alt="Utah Beach" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+        <div class="absolute top-4 right-4 flex gap-2">
+          <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">🇺🇸 EE.UU.</span>
+          <span class="bg-white/20 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full">Día 4 · 22 jul</span>
+        </div>
+        <div class="absolute bottom-0 left-0 p-5">
+          <h2 class="text-white text-2xl font-bold playfair">Utah Beach</h2>
+          <p class="text-white/80 text-sm">Sainte-Marie-du-Mont · Manche</p>
+        </div>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="bg-blue-50 rounded-xl p-4">
+          <p class="text-blue-800 text-xs font-bold uppercase tracking-wider mb-2">Contexto histórico</p>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            Utah fue la playa con <strong>menos bajas del D-Day: 197</strong>. Paradójicamente, una deriva de las corrientes llevó a las tropas americanas a desembarcar 2 km al sur de lo previsto... justo a una zona mucho menos defendida. El Brigadier General Roosevelt Jr. tomó la decisión histórica: <em>"Comenzaremos la guerra desde aquí."</em>
+          </p>
+        </div>
+        <div>
+          <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Qué ver</p>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><span class="text-blue-500 mt-0.5">▸</span><span><strong>Musée du Débarquement Utah Beach</strong> — tanques Sherman, aviones y barcos reales del desembarco</span></li>
+            <li class="flex items-start gap-2"><span class="text-blue-500 mt-0.5">▸</span><span><strong>Monumento Utah Beach</strong> — homenaje a las tropas del VII Cuerpo de Ejército</span></li>
+            <li class="flex items-start gap-2"><span class="text-blue-500 mt-0.5">▸</span><span><strong>La playa</strong> — kilómetros de arena donde aún se pueden ver vestigios del desembarco</span></li>
+          </ul>
+        </div>
+        <a href="https://www.google.com/maps/search/Utah+Beach+Sainte-Marie-du-Mont+France" target="_blank" class="inline-flex items-center gap-2 text-blue-600 text-sm font-semibold hover:underline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ver en Google Maps
+        </a>
+      </div>
+    </div>
+
+    <!-- PLAYA 2: OMAHA BEACH (la principal) -->
+    <div class="beach-card border-2 border-red-200">
+      <div class="relative h-52 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1580820267682-426da823b514?w=800&q=80" alt="Omaha Beach" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+        <div class="absolute top-4 right-4 flex gap-2">
+          <span class="bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">🇺🇸 EE.UU.</span>
+          <span class="bg-yellow-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">⭐ Imprescindible</span>
+        </div>
+        <div class="absolute top-4 left-4">
+          <span class="bg-white/20 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full">Día 3 · 21 jul</span>
+        </div>
+        <div class="absolute bottom-0 left-0 p-5">
+          <h2 class="text-white text-2xl font-bold playfair">Omaha Beach</h2>
+          <p class="text-white/80 text-sm">Colleville-sur-Mer · Calvados · "Bloody Omaha"</p>
+        </div>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="bg-red-50 border border-red-100 rounded-xl p-4">
+          <p class="text-red-800 text-xs font-bold uppercase tracking-wider mb-2">Contexto histórico</p>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            <strong>"Bloody Omaha"</strong>. La playa más sangrienta del D-Day: <strong>más de 2.000 bajas americanas</strong> en las primeras horas. Los acantilados dominados por las defensas alemanas convirtieron el desembarco en un infierno. Hombres que no sabían nadar se ahogaron con el peso del equipo. Los que llegaron a la orilla se enfrentaron al fuego sin cobertura alguna.
+          </p>
+          <p class="text-slate-700 text-sm leading-relaxed mt-2">
+            Pese a todo, al final del día los aliados controlaban la playa. La imagen de Omaha es el símbolo definitivo del sacrificio del D-Day.
+          </p>
+        </div>
+        <div>
+          <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Qué ver</p>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><span class="text-red-500 mt-0.5">▸</span><span><strong>Cementerio Americano de Normandía</strong> — 9.388 tumbas blancas sobre los acantilados con vistas al mar. Uno de los lugares más emotivos de Europa. Entrada gratuita, reservar horario online.</span></li>
+            <li class="flex items-start gap-2"><span class="text-red-500 mt-0.5">▸</span><span><strong>Mémorial d'Omaha Beach</strong> — museo dedicado al desembarco americano</span></li>
+            <li class="flex items-start gap-2"><span class="text-red-500 mt-0.5">▸</span><span><strong>La playa</strong> — 7 km de arena. Caminar por ella es una experiencia única.</span></li>
+            <li class="flex items-start gap-2"><span class="text-red-500 mt-0.5">▸</span><span><strong>National Guard Monument</strong> — homenaje a la Guardia Nacional americana</span></li>
+          </ul>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start gap-2">
+          <svg class="flex-shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
+          <span><strong>Cementerio:</strong> entrada gratuita pero hay que reservar franja horaria online en <strong>abmc.gov</strong>. En julio se llena muy rápido.</span>
+        </div>
+        <a href="https://www.google.com/maps/search/Omaha+Beach+Colleville-sur-Mer+France" target="_blank" class="inline-flex items-center gap-2 text-red-600 text-sm font-semibold hover:underline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ver en Google Maps
+        </a>
+      </div>
+    </div>
+
+    <!-- PLAYA 3: POINTE DU HOC -->
+    <div class="beach-card">
+      <div class="relative h-52 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Pointe du Hoc" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+        <div class="absolute top-4 right-4 flex gap-2">
+          <span class="bg-blue-700 text-white text-xs font-bold px-2.5 py-1 rounded-full">🇺🇸 Rangers</span>
+          <span class="bg-white/20 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full">Día 3 · 21 jul</span>
+        </div>
+        <div class="absolute bottom-0 left-0 p-5">
+          <h2 class="text-white text-2xl font-bold playfair">Pointe du Hoc</h2>
+          <p class="text-white/80 text-sm">Cricqueville-en-Bessin · Entre Omaha y Utah</p>
+        </div>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="bg-slate-50 rounded-xl p-4">
+          <p class="text-slate-600 text-xs font-bold uppercase tracking-wider mb-2">Contexto histórico</p>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            En la madrugada del 6 de junio, 225 Rangers del Ejército americano escalaron acantilados de <strong>30 metros</strong> bajo fuego intenso alemán. Su misión: destruir las baterías de artillería que amenazaban ambas playas. El precio: solo 90 Rangers quedaban en pie al día siguiente.
+          </p>
+          <p class="text-slate-700 text-sm leading-relaxed mt-2">
+            Es uno de los lugares más impactantes del D-Day: el terreno quedó tan bombardeado que los cráteres siguen siendo visibles 80 años después.
+          </p>
+        </div>
+        <div>
+          <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Qué ver</p>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><span class="text-slate-500 mt-0.5">▸</span><span><strong>Cráteres de bombas originales</strong> — el paisaje lunar que dejaron los bombardeos sigue intacto</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-500 mt-0.5">▸</span><span><strong>Bunkers alemanes conservados</strong> — puedes entrar y ver los emplazamientos tal como quedaron</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-500 mt-0.5">▸</span><span><strong>Monumento a los Rangers</strong> — en lo alto del acantilado con vistas al Canal de la Mancha</span></li>
+            <li class="flex items-start gap-2"><span class="text-slate-500 mt-0.5">▸</span><span><strong>Los acantilados</strong> — caminar hasta el borde y mirar abajo hace entender la hazaña</span></li>
+          </ul>
+        </div>
+        <a href="https://www.google.com/maps/search/Pointe+du+Hoc+Cricqueville-en-Bessin+France" target="_blank" class="inline-flex items-center gap-2 text-slate-600 text-sm font-semibold hover:underline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ver en Google Maps
+        </a>
+      </div>
+    </div>
+
+    <!-- PLAYA 4: GOLD / ARROMANCHES -->
+    <div class="beach-card">
+      <div class="relative h-52 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1608889335941-32ac5f2041b9?w=800&q=80" alt="Arromanches Gold Beach" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+        <div class="absolute top-4 right-4 flex gap-2">
+          <span class="bg-rose-700 text-white text-xs font-bold px-2.5 py-1 rounded-full">🇬🇧 Gran Bretaña</span>
+          <span class="bg-white/20 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full">Día 3 · 21 jul</span>
+        </div>
+        <div class="absolute bottom-0 left-0 p-5">
+          <h2 class="text-white text-2xl font-bold playfair">Gold Beach · Arromanches</h2>
+          <p class="text-white/80 text-sm">Arromanches-les-Bains · Calvados</p>
+        </div>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="bg-rose-50 rounded-xl p-4">
+          <p class="text-rose-800 text-xs font-bold uppercase tracking-wider mb-2">Contexto histórico</p>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            Gold Beach fue el sector británico. Pero lo que hace única a Arromanches es lo que vino después: en solo <strong>48 horas</strong>, los ingenieros aliados construyeron el <strong>Puerto Artificial Mulberry B</strong> — una obra de ingeniería colosal de 6 km² formada por cajones de hormigón remolcados desde Inglaterra.
+          </p>
+          <p class="text-slate-700 text-sm leading-relaxed mt-2">
+            Por ese puerto pasaron más de 2,5 millones de soldados y 500.000 vehículos en los meses siguientes. Los restos del puerto siguen visibles hoy en el mar.
+          </p>
+        </div>
+        <div>
+          <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Qué ver</p>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span><span><strong>Restos del Puerto Artificial</strong> — los cajones de hormigón emergiendo del mar son visibles desde la playa</span></li>
+            <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span><span><strong>Musée du Débarquement</strong> — maquetas, vídeos y artefactos que explican el puerto artificial</span></li>
+            <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span><span><strong>Arromanches 360</strong> — cine circular panorámico con imágenes de archivo del D-Day (9 min, muy recomendable)</span></li>
+          </ul>
+        </div>
+        <a href="https://www.google.com/maps/search/Arromanches-les-Bains+France" target="_blank" class="inline-flex items-center gap-2 text-rose-600 text-sm font-semibold hover:underline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ver en Google Maps
+        </a>
+      </div>
+    </div>
+
+    <!-- PLAYA 5: JUNO BEACH -->
+    <div class="beach-card">
+      <div class="relative h-52 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?w=800&q=80" alt="Juno Beach" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+        <div class="absolute top-4 right-4 flex gap-2">
+          <span class="bg-red-700 text-white text-xs font-bold px-2.5 py-1 rounded-full">🇨🇦 Canadá</span>
+          <span class="bg-white/20 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full">Día 4 · 22 jul</span>
+        </div>
+        <div class="absolute bottom-0 left-0 p-5">
+          <h2 class="text-white text-2xl font-bold playfair">Juno Beach</h2>
+          <p class="text-white/80 text-sm">Courseulles-sur-Mer · Calvados</p>
+        </div>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="bg-red-50 rounded-xl p-4">
+          <p class="text-red-900 text-xs font-bold uppercase tracking-wider mb-2">Contexto histórico</p>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            El sector canadiense. La <strong>2ª División de Infantería canadiense</strong> sufrió <strong>1.200 bajas</strong>, convirtiéndola en la segunda más sangrienta tras Omaha. Pese a ello, los canadienses penetraron más hacia el interior que cualquier otro contingente aliado ese día.
+          </p>
+          <p class="text-slate-700 text-sm leading-relaxed mt-2">
+            El Juno Beach Centre, inaugurado en 2003, es uno de los memoriales más completos y emotivos de toda Normandía.
+          </p>
+        </div>
+        <div>
+          <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Qué ver</p>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><span class="text-red-700 mt-0.5">▸</span><span><strong>Juno Beach Centre</strong> — memorial canadiense del desembarco, muy bien documentado, exposición bilingüe</span></li>
+            <li class="flex items-start gap-2"><span class="text-red-700 mt-0.5">▸</span><span><strong>Bunkers alemanes conservados</strong> — algunos de los mejor conservados de toda la costa normanda</span></li>
+            <li class="flex items-start gap-2"><span class="text-red-700 mt-0.5">▸</span><span><strong>La playa y el paseo marítimo</strong> — Courseulles es un pueblo con encanto, ideal para comer</span></li>
+          </ul>
+        </div>
+        <a href="https://www.google.com/maps/search/Juno+Beach+Courseulles-sur-Mer+France" target="_blank" class="inline-flex items-center gap-2 text-red-700 text-sm font-semibold hover:underline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ver en Google Maps
+        </a>
+      </div>
+    </div>
+
+    <!-- NOTA FINAL: CEMENTERIO -->
+    <div class="bg-slate-800 text-white rounded-2xl p-6 shadow-xl fade-up-2">
+      <div class="flex items-start gap-4">
+        <div class="text-4xl">🪦</div>
+        <div>
+          <h3 class="font-bold text-xl mb-2">Cementerio Americano de Normandía</h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-3">
+            9.388 cruces y estrellas de David blancas sobre un promontorio con vistas a Omaha Beach. Es el lugar más visitado y más emotivo de toda Normandía. La entrada es gratuita pero la visita requiere franja horaria reservada.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.abmc.gov/cemeteries-memorials/europe/normandy-american-cemetery" target="_blank" class="inline-flex items-center gap-2 bg-white text-slate-800 font-bold px-4 py-2 rounded-xl text-sm hover:bg-slate-100 transition-colors">
+              Reservar entrada (ABMC.gov)
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="itinerario.html" class="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-4 py-2 rounded-xl text-sm hover:bg-white/20 transition-colors">
+              Ver en el itinerario →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="text-center py-10 text-slate-400 text-sm">
+    <p>© 2026 · Viaje a Normandía & Bretaña · Xmol</p>
+  </footer>
+</body>
+</html>

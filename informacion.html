@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Información · Normandía 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up   { animation: fadeUp 0.6s ease-out forwards; }
+    .fade-up-2 { animation: fadeUp 0.6s 0.1s ease-out both; }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- HEADER -->
+  <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white">
+    <div class="max-w-3xl mx-auto px-4 pt-8 pb-12">
+      <a href="index.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-6 text-sm font-medium">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver al inicio
+      </a>
+      <div class="flex items-center gap-4">
+        <div class="bg-cyan-500 rounded-2xl p-3.5">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold">Información del Viaje</h1>
+          <p class="text-slate-400 text-sm mt-1">Reservas, logística y consejos prácticos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-3xl mx-auto px-4 -mt-4 pb-12 space-y-5 fade-up">
+
+    <!-- RESERVAS CONFIRMADAS -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+      <div class="bg-green-600 px-6 py-4 flex items-center gap-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <h3 class="text-white font-bold">Reservas confirmadas</h3>
+      </div>
+      <div class="divide-y divide-slate-100">
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">✈️</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">Vuelo VY6941 · Vueling</p>
+              <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Confirmado</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">PMI 08:50 → ORY 10:55 · Dom 19 jul 2026</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">🚗</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">Coche Alamo · Renault Trafic 9 plazas</p>
+              <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Confirmado</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">Orly → Nantes Estación · 19-24 jul · 5 días</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">🏨</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">Hotel Le Dauphin · Honfleur ⭐⭐⭐</p>
+              <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Confirmado</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">1 noche · 19 jul 2026 · 3 habitaciones</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">🏠</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">LE LAVOIR · Bayeux ⭐⭐⭐⭐⭐</p>
+              <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Confirmado</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">3 noches · 20-23 jul 2026 · Villa entera</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">🏨</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">La Maison des Armateurs · Saint-Malo ⭐⭐⭐⭐</p>
+              <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Confirmado</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">1 noche · 23 jul 2026 · 3 habitaciones · Intra Muros</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">🚢</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">Crucero CroisiEurope · Ref. NSN_PP</p>
+              <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">✓ Confirmado</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">Embarque 25 jul 2026 · 18:00h · Nantes · Crucero del Loira</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PENDIENTE DE RESERVAR -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden fade-up-2">
+      <div class="bg-amber-500 px-6 py-4 flex items-center gap-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <h3 class="text-white font-bold">Pendiente de reservar — ¡hacerlo ya!</h3>
+      </div>
+      <div class="divide-y divide-slate-100">
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">⛪</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">Abadía del Mont Saint-Michel</p>
+              <span class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">⚠️ Urgente</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">Entradas <strong>OBLIGATORIAS</strong> online · En julio se agotan semanas antes</p>
+            <a href="https://www.abbaye-mont-saint-michel.fr/" target="_blank" class="text-amber-600 text-xs font-semibold hover:underline mt-1 inline-block">abbaye-mont-saint-michel.fr →</a>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">🏛️</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">Memorial de Caen</p>
+              <span class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">⚠️ Recomendado</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">Entradas online recomendadas · El mejor museo WWII de Francia · 2-3h visita</p>
+            <a href="https://www.memorial-caen.fr/" target="_blank" class="text-amber-600 text-xs font-semibold hover:underline mt-1 inline-block">memorial-caen.fr →</a>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">🐘</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">Les Machines de l'Île · Nantes</p>
+              <span class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">⚠️ Urgente</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">Aforo limitado por turnos · El Gran Elefante Mecánico · Reservar turno online</p>
+            <a href="https://www.lesmachines-nantes.fr/" target="_blank" class="text-amber-600 text-xs font-semibold hover:underline mt-1 inline-block">lesmachines-nantes.fr →</a>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">🏰</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">Tapiz de Bayeux</p>
+              <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2.5 py-1 rounded-full">Recomendado</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">Entradas online recomendadas · 70m de bordados del s.XI · ~1h visita</p>
+            <a href="https://www.bayeuxmuseum.com/" target="_blank" class="text-amber-600 text-xs font-semibold hover:underline mt-1 inline-block">bayeuxmuseum.com →</a>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 px-5 py-4">
+          <span class="text-2xl mt-0.5">🪦</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="font-semibold text-slate-800">Cementerio Americano · Omaha Beach</p>
+              <span class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">⚠️ Recomendado</span>
+            </div>
+            <p class="text-slate-500 text-sm mt-0.5">Entrada gratuita pero hay que reservar franja horaria · abmc.gov</p>
+            <a href="https://www.abmc.gov/cemeteries-memorials/europe/normandy-american-cemetery" target="_blank" class="text-amber-600 text-xs font-semibold hover:underline mt-1 inline-block">abmc.gov →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGÍSTICA DEL COCHE -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden fade-up-2">
+      <div class="bg-green-700 px-6 py-4 flex items-center gap-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M19 17H5v-2.34A1 1 0 0 1 5.26 14l1.34-4H17.4l1.34 4a1 1 0 0 1 .26.66V17z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+        <h3 class="text-white font-bold">Logística del coche</h3>
+      </div>
+      <div class="p-5 space-y-3 text-sm">
+        <div class="flex items-start gap-3 p-3 bg-green-50 rounded-xl">
+          <span class="text-lg">📍</span>
+          <div>
+            <p class="font-semibold text-slate-800">Recogida: Dom 19 jul · 11:30h · París Orly (ORY)</p>
+            <p class="text-slate-600">El vuelo llega a las 10:55h — hay tiempo suficiente. La oficina Alamo está dentro del aeropuerto.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 bg-red-50 rounded-xl">
+          <span class="text-lg">⏰</span>
+          <div>
+            <p class="font-semibold text-slate-800">Devolución: Vie 24 jul · 11:30h · Nantes Estación de Tren</p>
+            <p class="text-red-700 font-semibold">⚠️ OJO: la oficina cierra a las 18:00h. No retrasar la devolución.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 bg-amber-50 rounded-xl">
+          <span class="text-lg">⛽</span>
+          <div>
+            <p class="font-semibold text-slate-800">Combustible igual-igual</p>
+            <p class="text-slate-600">Devolver el depósito al mismo nivel que al recogerlo. Repostar en Nantes antes de entregar.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 bg-blue-50 rounded-xl">
+          <span class="text-lg">🛣️</span>
+          <div>
+            <p class="font-semibold text-slate-800">Peajes en autopistas</p>
+            <p class="text-slate-600">Las autopistas francesas (A) son de pago. Llevar tarjeta de crédito o efectivo. Alternativa: usar carreteras nacionales (N) gratuitas pero más lentas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN PRÁCTICA -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden fade-up-2">
+      <div class="bg-cyan-600 px-6 py-4 flex items-center gap-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <h3 class="text-white font-bold">Información práctica</h3>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-0 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+        <div class="p-5 space-y-3 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">💶</span>
+            <div><p class="font-semibold">Moneda</p><p class="text-slate-500">Euro (€)</p></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xl">🇫🇷</span>
+            <div><p class="font-semibold">Idioma</p><p class="text-slate-500">Francés — llevar frases básicas</p></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xl">🆘</span>
+            <div><p class="font-semibold">Emergencias</p><p class="text-slate-500">112 (Europa)</p></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xl">☁️</span>
+            <div><p class="font-semibold">Clima en julio</p><p class="text-slate-500">20-25°C · Posibilidad de lluvia — llevar impermeable ligero</p></div>
+          </div>
+        </div>
+        <div class="p-5 space-y-3 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">🅿️</span>
+            <div><p class="font-semibold">Aparcamiento</p><p class="text-slate-500">Parkings públicos en ciudades históricas. Evitar entrar con el coche en Intra Muros (Saint-Malo).</p></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xl">💳</span>
+            <div><p class="font-semibold">Pago</p><p class="text-slate-500">Tarjeta aceptada en casi todos lados. Tener algo de efectivo para mercados y pequeños comercios.</p></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xl">📱</span>
+            <div><p class="font-semibold">Conectividad</p><p class="text-slate-500">Cobertura 4G/5G en ciudades. Zonas rurales pueden tener cobertura limitada.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GASTRONOMÍA -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden fade-up-2">
+      <div class="bg-orange-500 px-6 py-4 flex items-center gap-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <h3 class="text-white font-bold">Gastronomía normanda y bretona</h3>
+      </div>
+      <div class="p-5">
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <div class="space-y-2.5">
+            <p class="font-bold text-slate-600 text-xs uppercase tracking-wider mb-3">Normandía 🐄</p>
+            <div class="flex items-start gap-2">
+              <span>🍎</span><span><strong>Calvados</strong> — licor de manzana normando, digestivo obligatorio</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span>🍺</span><span><strong>Sidra normanda</strong> — la cerveza local, acompaña cualquier comida</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span>🧀</span><span><strong>Quesos</strong> — Camembert, Livarot, Pont-l'Évêque (todos de aquí)</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span>🦪</span><span><strong>Ostras</strong> — las de Cancale son las mejores del norte de Francia</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span>🦐</span><span><strong>Mejillones</strong> — en marmite o a la marinera</span>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <p class="font-bold text-slate-600 text-xs uppercase tracking-wider mb-3">Bretaña 🌊</p>
+            <div class="flex items-start gap-2">
+              <span>🥞</span><span><strong>Crêpes</strong> — dulces con mantequilla y Nutella o confiture</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span>🫓</span><span><strong>Galettes</strong> — crêpes saladas de trigo sarraceno, con jamón y huevo</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span>🧈</span><span><strong>Mantequilla bretona con sal</strong> — la mejor mantequilla del mundo</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span>🦞</span><span><strong>Mariscos</strong> — plateau de fruits de mer en Saint-Malo</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span>🍺</span><span><strong>Cidre breton</strong> — la sidra bretona, más seca que la normanda</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="text-center py-10 text-slate-400 text-sm">
+    <p>© 2026 · Viaje a Normandía & Bretaña · Xmol</p>
+  </footer>
+</body>
+</html>
